@@ -12,7 +12,7 @@ namespace MountainGoap {
     /// </summary>
     internal class ActionAStar {
         /// <summary>
-        /// Final point at which the calculation arrived.
+        /// Final point in the plan that was found.
         /// </summary>
         internal readonly ActionNode? FinalPoint = null;
 
@@ -53,18 +53,24 @@ namespace MountainGoap {
             StepsSoFar[start] = 0;
             while (frontier.Count > 0) {
                 var current = frontier.Dequeue();
+                if (IsCheaperPathKnown(current)) continue;
                 if (MeetsGoal(current, start)) {
                     FinalPoint = current;
                     break;
                 }
+                if (StepsSoFar[current] >= stepMaximum) continue;
                 foreach (var next in graph.Neighbors(current)) {
                     float newCost = CostSoFar[current] + next.Cost(current.State);
                     int newStepCount = StepsSoFar[current] + 1;
-                    if (newCost > costMaximum || newStepCount > stepMaximum) continue;
-                    if (!CostSoFar.ContainsKey(next) || newCost < CostSoFar[next]) {
+                    if (newCost > costMaximum) continue;
+                    if (stepMaximum != int.MaxValue) next.LimitedSteps = newStepCount;
+                    if (!CostSoFar.TryGetValue(next, out var knownCost) || newCost < knownCost) {
                         CostSoFar[next] = newCost;
                         StepsSoFar[next] = newStepCount;
+                        next.CostFromStart = newCost;
+                        next.Previous = current;
                         float priority = newCost + Heuristic(next, goal, current);
+                        if (frontier.Count == frontier.MaxSize) frontier.Resize(frontier.MaxSize * 2);
                         frontier.Enqueue(next, priority);
                         CameFrom[next] = current;
                         Agent.TriggerOnEvaluatedActionNode(next, CameFrom);
@@ -129,6 +135,10 @@ namespace MountainGoap {
 
         private static bool IsHigherThanOrEquals(object a, object b) {
             return Utils.IsHigherThanOrEquals(a, b);
+        }
+
+        private bool IsCheaperPathKnown(ActionNode node) {
+            return node.CostFromStart > CostSoFar[node];
         }
 
         private bool MeetsGoal(ActionNode actionNode, ActionNode current) {

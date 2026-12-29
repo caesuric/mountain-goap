@@ -1,0 +1,87 @@
+﻿namespace MountainGoapTest {
+    using System.Collections.Generic;
+    using System.Linq;
+
+    public class PlannerTests {
+        [Fact]
+        public void ActionsInADifferentOrderAreTheSameSituation() {
+            var costChecks = 0;
+            var switches = Enumerable.Range(0, 10).Select(i => $"switch{i}").ToList();
+            var agent = CreateAgent(
+                new Goal(desiredState: switches.ToDictionary(name => name, name => (object?)true)),
+                switches.Select(name => new Action(
+                    preconditions: new() { { name, false } },
+                    postconditions: new() { { name, true } },
+                    costCallback: (action, state) => {
+                        costChecks++;
+                        return 1f;
+                    })));
+            foreach (var name in switches) agent.State[name] = false;
+            agent.Plan();
+            Assert.Equal(10, agent.CurrentActionSequences[0].Count);
+
+            // There are 1,024 ways to set the switches, with at most 10 actions each. There are 3.6 million possible sequences.
+            Assert.InRange(costChecks, 1, 10240);
+        }
+
+        [Fact]
+        public void ACheaperButLongerPathDoesNotHideOneWithinTheStepLimit() {
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "place", "end" } }),
+                new[] { Move("start", "side", 1f), Move("side", "middle", 1f), Move("start", "middle", 5f), Move("middle", "end", 1f) });
+            agent.State["place"] = "start";
+            agent.StepMaximum = 2;
+            agent.Plan();
+            Assert.Equal(new[] { "start to middle", "middle to end" }, PlanOf(agent));
+        }
+
+        [Fact]
+        public void AnActionThatChangesNothingCanStillMeetAComparativeGoal() {
+            var agent = CreateAgent(
+                new ComparativeGoal(desiredState: new() { { "health", new() { Value = 0, Operator = ComparisonOperator.GreaterThan } } }),
+                new[] { new Action(name: "wait") });
+            agent.State["health"] = 10;
+            agent.Plan();
+            Assert.Equal(new[] { "wait" }, PlanOf(agent));
+        }
+
+        [Fact]
+        public void UsingAnActionTwiceGivesEachStepItsOwnCopy() {
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "steps", 2 } }),
+                new[] { new Action(arithmeticPostconditions: new() { { "steps", 1 } }) });
+            agent.State["steps"] = 0;
+            agent.Plan();
+            var plan = agent.CurrentActionSequences[0];
+            Assert.Equal(2, plan.Count);
+            plan[0].SetParameter("note", "first step only");
+            Assert.Null(plan[1].GetParameter("note"));
+        }
+
+        [Fact]
+        public void PlansCanHaveMoreThan100000Options() {
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "number", 150000 } }),
+                new[] {
+                    new Action(
+                        permutationSelectors: new() { { "number", state => Enumerable.Range(1, 150000).Cast<object>().ToList() } },
+                        parameterPostconditions: new() { { "number", "number" } })
+                });
+            agent.State["number"] = 0;
+            agent.Plan();
+            Assert.Equal(150000, agent.CurrentActionSequences[0][0].GetParameter("number"));
+        }
+
+        private static Agent CreateAgent(BaseGoal goal, IEnumerable<Action> actions) {
+            return new Agent(goals: new() { goal }, actions: actions.ToList());
+        }
+
+        private static Action Move(string from, string to, float cost) {
+            return new Action(name: $"{from} to {to}", cost: cost, preconditions: new() { { "place", from } }, postconditions: new() { { "place", to } });
+        }
+
+        private static IEnumerable<string> PlanOf(Agent agent) {
+            return agent.CurrentActionSequences.SelectMany(sequence => sequence).Select(action => action.Name);
+        }
+    }
+}

@@ -178,6 +178,17 @@ namespace MountainGoap {
         }
 
         /// <summary>
+        /// Makes a copy of the action for one step of a plan. The conditions are shared with this action, because planning never changes them.
+        /// </summary>
+        /// <param name="stepParameters">Parameters for the copy to use.</param>
+        /// <returns>A copy of the action.</returns>
+        internal Action CopyForStep(Dictionary<string, object?> stepParameters) {
+            return new Action(Name, permutationSelectors, executor, cost, costCallback, preconditions, comparativePreconditions, postconditions, arithmeticPostconditions, parameterPostconditions, stateMutator, stateChecker, StateCostDeltaMultiplier) {
+                parameters = stepParameters
+            };
+        }
+
+        /// <summary>
         /// Executes a step of work for the agent.
         /// </summary>
         /// <param name="agent">Agent executing the action.</param>

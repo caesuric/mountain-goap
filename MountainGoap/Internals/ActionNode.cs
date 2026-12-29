@@ -3,6 +3,8 @@
 // </copyright>
 
 namespace MountainGoap {
+    using System;
+    using System.Collections;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using Priority_Queue;
@@ -12,15 +14,25 @@ namespace MountainGoap {
     /// </summary>
     public class ActionNode : FastPriorityQueueNode {
         /// <summary>
+        /// Maximum items in hash code, to keep long lists cheap to hash.
+        /// </summary>
+        private const int MaximumHashedItems = 16;
+
+        /// <summary>
+        /// The node's hash code. Cached from its first use for speed, and so it can't change while the node is a dictionary key.
+        /// </summary>
+        private int? hashCode;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionNode"/> class.
         /// </summary>
         /// <param name="action">Action to be assigned to the node.</param>
         /// <param name="state">State to be assigned to the node.</param>
-        /// <param name="parameters">Paramters to be passed to the action in the node.</param>
+        /// <param name="parameters">Parameters to be passed to the action in the node.</param>
         internal ActionNode(Action? action, ConcurrentDictionary<string, object?> state, Dictionary<string, object?> parameters) {
-            if (action != null) Action = action.Copy();
-            State = state.Copy();
-            Parameters = parameters.Copy();
+            Action = action;
+            State = state;
+            Parameters = parameters;
             Action?.SetParameters(Parameters);
         }
 
@@ -39,18 +51,35 @@ namespace MountainGoap {
         /// </summary>
         public Action? Action { get; set; }
 
+        /// <summary>
+        /// Gets or sets the node from which this node was reached.
+        /// </summary>
+        internal ActionNode? Previous { get; set; }
+
+        /// <summary>
+        /// Gets or sets the total cost of all actions in the plan that lead to this node.
+        /// </summary>
+        internal float CostFromStart { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number of steps leading to this node if the plan has a step limit, otherwise 0.
+        /// </summary>
+        internal int LimitedSteps { get; set; }
+
 #pragma warning disable S3875 // "operator==" should not be overloaded on reference types
         /// <summary>
-        /// Overrides the equality operator on ActionNodes.
+        /// Overrides the equality operator on ActionNodes. Nodes are equal when they represent the same situation, no matter what actions led to it.
         /// </summary>
         /// <param name="node1">First node to be compared.</param>
         /// <param name="node2">Second node to be compared.</param>
         /// <returns>True if equal, otherwise false.</returns>
         public static bool operator ==(ActionNode? node1, ActionNode? node2) {
-            if (node1 is null) return node2 is null;
-            if (node2 is null) return node1 is null;
-            if (node1.Action == null || node2.Action == null) return (node1.Action == node2.Action) && node1.StateMatches(node2);
-            return node1.Action.Equals(node2.Action) && node1.StateMatches(node2);
+            if (ReferenceEquals(node1, node2)) return true;
+            if (node1 is null || node2 is null) return false;
+
+            // Some goals can only be met after an action, so the starting node never equals a later one.
+            if (node1.Action is null != node2.Action is null) return false;
+            return node1.LimitedSteps == node2.LimitedSteps && node1.StateMatches(node2);
         }
 #pragma warning restore S3875 // "operator==" should not be overloaded on reference types
 
@@ -61,10 +90,7 @@ namespace MountainGoap {
         /// <param name="node2">Second node to be compared.</param>
         /// <returns>True if unequal, otherwise false.</returns>
         public static bool operator !=(ActionNode? node1, ActionNode? node2) {
-            if (node1 is null) return node2 is not null;
-            if (node2 is null) return node1 is not null;
-            if (node1.Action is not null) return !node1.Action.Equals(node2.Action) || !node1.StateMatches(node2);
-            return node2.Action is null;
+            return !(node1 == node2);
         }
 
         /// <inheritdoc/>
@@ -75,11 +101,8 @@ namespace MountainGoap {
 
         /// <inheritdoc/>
         public override int GetHashCode() {
-            var hashCode = 629302477;
-            if (Action != null) hashCode = (hashCode * -1521134295) + EqualityComparer<Action>.Default.GetHashCode(Action);
-            else hashCode *= -1521134295;
-            hashCode = (hashCode * -1521134295) + EqualityComparer<ConcurrentDictionary<string, object?>>.Default.GetHashCode(State);
-            return hashCode;
+            hashCode ??= HashCode.Combine(Action is null, LimitedSteps, GetStateHashCode());
+            return hashCode.Value;
         }
 
         /// <summary>
@@ -92,19 +115,30 @@ namespace MountainGoap {
             return Action.GetCost(currentState);
         }
 
+        private static bool ValuesMatch(object? value1, object? value2) {
+            if (Equals(value1, value2)) return true;
+            if (value1 is not IList list1 || value2 is not IList list2) return false;
+            if (list1.GetType() != list2.GetType() || list1.Count != list2.Count) return false;
+            for (int i = 0; i < list1.Count; i++) if (!ValuesMatch(list1[i], list2[i])) return false;
+            return true;
+        }
+
+        private static int GetValueHashCode(object? value) {
+            if (value is not IList list) return value?.GetHashCode() ?? 0;
+            var hash = list.Count;
+            for (int i = 0; i < list.Count && i < MaximumHashedItems; i++) hash = HashCode.Combine(hash, GetValueHashCode(list[i]));
+            return hash;
+        }
+
+        private int GetStateHashCode() {
+            var hash = 0;
+            foreach (var kvp in State) hash ^= HashCode.Combine(kvp.Key, GetValueHashCode(kvp.Value));
+            return hash;
+        }
+
         private bool StateMatches(ActionNode otherNode) {
-            foreach (var kvp in State) {
-                if (!otherNode.State.ContainsKey(kvp.Key)) return false;
-                if (otherNode.State[kvp.Key] == null && otherNode.State[kvp.Key] != kvp.Value) return false;
-                if (otherNode.State[kvp.Key] == null && otherNode.State[kvp.Key] == kvp.Value) continue;
-                if (otherNode.State[kvp.Key] is object obj && !obj.Equals(kvp.Value)) return false;
-            }
-            foreach (var kvp in otherNode.State) {
-                if (!State.ContainsKey(kvp.Key)) return false;
-                if (State[kvp.Key] == null && State[kvp.Key] != kvp.Value) return false;
-                if (State[kvp.Key] == null && State[kvp.Key] == kvp.Value) continue;
-                if (otherNode.State[kvp.Key] is object obj && !obj.Equals(kvp.Value)) return false;
-            }
+            if (State.Count != otherNode.State.Count) return false;
+            foreach (var kvp in State) if (!otherNode.State.TryGetValue(kvp.Key, out var otherValue) || !ValuesMatch(kvp.Value, otherValue)) return false;
             return true;
         }
     }

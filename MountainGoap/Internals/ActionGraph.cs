@@ -23,7 +23,7 @@ namespace MountainGoap {
         internal ActionGraph(List<Action> actions, ConcurrentDictionary<string, object?> state) {
             foreach (var action in actions) {
                 var permutations = action.GetPermutations(state);
-                foreach (var permutation in permutations) ActionNodes.Add(new(action, state, permutation));
+                foreach (var permutation in permutations) ActionNodes.Add(new(action.Copy(), state, permutation));
             }
         }
 
@@ -35,7 +35,8 @@ namespace MountainGoap {
         internal IEnumerable<ActionNode> Neighbors(ActionNode node) {
             foreach (var otherNode in ActionNodes) {
                 if (otherNode.Action is not null && otherNode.Action.IsPossible(node.State)) {
-                    var newNode = new ActionNode(otherNode.Action.Copy(), node.State.Copy(), otherNode.Parameters.Copy());
+                    var parameters = otherNode.Parameters.Copy();
+                    var newNode = new ActionNode(otherNode.Action.CopyForStep(parameters), node.State.Copy(), parameters);
                     newNode.Action?.ApplyEffects(newNode.State);
                     yield return newNode;
                 }
