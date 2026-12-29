@@ -218,7 +218,7 @@ namespace MountainGoap {
                 if (!state.ContainsKey(kvp.Key)) return false;
                 if (state[kvp.Key] == null && state[kvp.Key] != kvp.Value) return false;
                 else if (state[kvp.Key] == null && state[kvp.Key] == kvp.Value) continue;
-                if (state[kvp.Key] is object obj && !obj.Equals(kvp.Value)) return false;
+                if (state[kvp.Key] is object obj && !StateValues.Match(obj, kvp.Value)) return false;
             }
             foreach (var kvp in comparativePreconditions) {
                 if (!state.ContainsKey(kvp.Key)) return false;

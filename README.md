@@ -445,6 +445,7 @@ _ = new MountainGoapLogger.DefaultLogger(
 | `/MountainGoap/Internals/ActionNode.cs`                           | Class that represents a node in an action graph.                                          |
 | `/MountainGoap/Internals/CopyDictionaryExtensionMethod.cs`        | Convenience extension method for copying a dictionary.                                    |
 | `/MountainGoap/Internals/Planner.cs`                              | Planning class used by agents.                                                            |
+| `/MountainGoap/Internals/StateValues.cs`                          | Compares and copies the values in a state.                                                |
 | `/MountainGoap/Action.cs`                                         | An action that can be made available to agents.                                           |
 | `/MountainGoap/Agent.cs`                                          | An agent that can figure out plans to execute.                                            |
 | `/MountainGoap/BaseGoal.cs`                                       | A base class for all goal types.                                                          |

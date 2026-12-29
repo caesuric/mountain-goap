@@ -1,6 +1,7 @@
 ﻿namespace MountainGoapTest {
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading;
 
     public class PlannerTests {
         [Fact]
@@ -53,6 +54,67 @@
             agent.State["grid"] = new int[3, 3];
             agent.Plan();
             Assert.Equal(new[] { "start to end" }, PlanOf(agent));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void EditingAListDuringPlanningDoesNotAffectThePlan(bool useStep) {
+            using var listEdited = new ManualResetEventSlim();
+            var hand = new List<string> { "sword" };
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "played", "sword" } }),
+                new[] {
+                    new Action(
+                        permutationSelectors: new() {
+                            {
+                                "card",
+                                state => {
+                                    listEdited.Wait();
+                                    return ((List<string>)state["hand"]!).Cast<object>().ToList();
+                                }
+                            }
+                        },
+                        parameterPostconditions: new() { { "card", "played" } })
+                });
+            agent.State["hand"] = hand;
+            if (useStep) agent.Step();
+            else agent.PlanAsync();
+            hand.Clear();
+            listEdited.Set();
+            Assert.True(SpinWait.SpinUntil(() => !agent.IsPlanning, 10000));
+            Assert.Single(agent.CurrentActionSequences);
+        }
+
+        [Fact]
+        public void PlanningDoesNotChangeTheListsInTheAgentState() {
+            var hand = new List<string>();
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "drawn", true } }),
+                new[] {
+                    new Action(
+                        postconditions: new() { { "drawn", true } },
+                        stateMutator: (action, state) => ((List<string>)state["hand"]!).Add("sword"))
+                });
+            agent.State["hand"] = hand;
+            agent.Plan();
+            Assert.Single(agent.CurrentActionSequences);
+            Assert.Empty(hand);
+        }
+
+        [Fact]
+        public void GoalsAndPreconditionsMatchListsWithTheSameItems() {
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "team", new List<string> { "Ann", "Bo" } } }),
+                new[] {
+                    new Action(
+                        name: "add Bo",
+                        preconditions: new() { { "team", new List<string> { "Ann" } } },
+                        postconditions: new() { { "team", new List<string> { "Ann", "Bo" } } })
+                });
+            agent.State["team"] = new List<string> { "Ann" };
+            agent.Plan();
+            Assert.Equal(new[] { "add Bo" }, PlanOf(agent));
         }
 
         [Fact]

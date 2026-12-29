@@ -3,6 +3,7 @@
 // </copyright>
 
 namespace MountainGoap {
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
 
     /// <summary>
@@ -13,9 +14,10 @@ namespace MountainGoap {
         /// Makes a plan to achieve the agent's goals.
         /// </summary>
         /// <param name="agent">Agent using the planner.</param>
+        /// <param name="state">Copy of the agent's state with which to plan.</param>
         /// <param name="costMaximum">Maximum allowable cost for a plan.</param>
         /// <param name="stepMaximum">Maximum allowable steps for a plan.</param>
-        internal static void Plan(Agent agent, float costMaximum, int stepMaximum) {
+        internal static void Plan(Agent agent, ConcurrentDictionary<string, object?> state, float costMaximum, int stepMaximum) {
             Agent.TriggerOnPlanningStarted(agent);
             float bestPlanUtility = 0;
             ActionAStar? astar;
@@ -24,8 +26,8 @@ namespace MountainGoap {
             BaseGoal? bestGoal = null;
             foreach (var goal in agent.Goals) {
                 Agent.TriggerOnPlanningStartedForSingleGoal(agent, goal);
-                ActionGraph graph = new(agent.Actions, agent.State);
-                ActionNode start = new(null, agent.State.Copy(), new());
+                ActionGraph graph = new(agent.Actions, state);
+                ActionNode start = new(null, state.Copy(), new());
                 astar = new(graph, start, goal, costMaximum, stepMaximum);
                 cursor = astar.FinalPoint;
                 if (cursor is not null && astar.CostSoFar[cursor] == 0) Agent.TriggerOnPlanningFinishedForSingleGoal(agent, goal, 0);

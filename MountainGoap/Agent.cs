@@ -140,7 +140,7 @@ namespace MountainGoap {
                 StepAsync();
                 return;
             }
-            if (!IsBusy) Planner.Plan(this, CostMaximum, StepMaximum);
+            if (!IsBusy) Planner.Plan(this, StateValues.CopyWithLists(State), CostMaximum, StepMaximum);
             if (mode == StepMode.OneAction) Execute();
             else if (mode == StepMode.AllActions) while (IsBusy) Execute();
         }
@@ -158,7 +158,7 @@ namespace MountainGoap {
         public void Plan() {
             if (!IsBusy && !IsPlanning) {
                 IsPlanning = true;
-                Planner.Plan(this, CostMaximum, StepMaximum);
+                Planner.Plan(this, StateValues.CopyWithLists(State), CostMaximum, StepMaximum);
             }
         }
 
@@ -166,11 +166,7 @@ namespace MountainGoap {
         /// Makes a plan asynchronously.
         /// </summary>
         public void PlanAsync() {
-            if (!IsBusy && !IsPlanning) {
-                IsPlanning = true;
-                var t = new Thread(new ThreadStart(() => { Planner.Plan(this, CostMaximum, StepMaximum); }));
-                t.Start();
-            }
+            if (!IsBusy && !IsPlanning) StartPlanningThread();
         }
 
         /// <summary>
@@ -239,12 +235,18 @@ namespace MountainGoap {
         /// Executes an asynchronous step of agent work.
         /// </summary>
         private void StepAsync() {
-            if (!IsBusy && !IsPlanning) {
-                IsPlanning = true;
-                var t = new Thread(new ThreadStart(() => { Planner.Plan(this, CostMaximum, StepMaximum); }));
-                t.Start();
-            }
+            if (!IsBusy && !IsPlanning) StartPlanningThread();
             else if (!IsPlanning) Execute();
+        }
+
+        /// <summary>
+        /// Starts planning on another thread. The state is copied first, so that it can safely change during planning.
+        /// </summary>
+        private void StartPlanningThread() {
+            IsPlanning = true;
+            var state = StateValues.CopyWithLists(State);
+            var t = new Thread(new ThreadStart(() => { Planner.Plan(this, state, CostMaximum, StepMaximum); }));
+            t.Start();
         }
 
         /// <summary>

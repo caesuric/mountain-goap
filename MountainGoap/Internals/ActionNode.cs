@@ -4,7 +4,6 @@
 
 namespace MountainGoap {
     using System;
-    using System.Collections;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using Priority_Queue;
@@ -13,11 +12,6 @@ namespace MountainGoap {
     /// Represents an action node in an action graph.
     /// </summary>
     public class ActionNode : FastPriorityQueueNode {
-        /// <summary>
-        /// Maximum items in hash code, to keep long lists cheap to hash.
-        /// </summary>
-        private const int MaximumHashedItems = 16;
-
         /// <summary>
         /// The node's hash code. Cached from its first use for speed, and so it can't change while the node is a dictionary key.
         /// </summary>
@@ -120,40 +114,15 @@ namespace MountainGoap {
             return Action.GetCost(currentState);
         }
 
-        /// <summary>
-        /// Gets a value as a list if it should be compared by its items. Multi-dimensional arrays are not,
-        /// because their items cannot be read with a single index.
-        /// </summary>
-        /// <param name="value">Value to be compared.</param>
-        /// <returns>The value as a list, or null if it should be compared as a whole.</returns>
-        private static IList? GetComparableList(object? value) {
-            return value is Array { Rank: > 1 } ? null : value as IList;
-        }
-
-        private static bool ValuesMatch(object? value1, object? value2) {
-            if (Equals(value1, value2)) return true;
-            if (GetComparableList(value1) is not IList list1 || GetComparableList(value2) is not IList list2) return false;
-            if (list1.GetType() != list2.GetType() || list1.Count != list2.Count) return false;
-            for (int i = 0; i < list1.Count; i++) if (!ValuesMatch(list1[i], list2[i])) return false;
-            return true;
-        }
-
-        private static int GetValueHashCode(object? value) {
-            if (GetComparableList(value) is not IList list) return value?.GetHashCode() ?? 0;
-            var hash = list.Count;
-            for (int i = 0; i < list.Count && i < MaximumHashedItems; i++) hash = HashCode.Combine(hash, GetValueHashCode(list[i]));
-            return hash;
-        }
-
         private int GetStateHashCode() {
             var hash = 0;
-            foreach (var kvp in State) hash ^= HashCode.Combine(kvp.Key, GetValueHashCode(kvp.Value));
+            foreach (var kvp in State) hash ^= HashCode.Combine(kvp.Key, StateValues.GetHashCode(kvp.Value));
             return hash;
         }
 
         private bool StateMatches(ActionNode otherNode) {
             if (State.Count != otherNode.State.Count) return false;
-            foreach (var kvp in State) if (!otherNode.State.TryGetValue(kvp.Key, out var otherValue) || !ValuesMatch(kvp.Value, otherValue)) return false;
+            foreach (var kvp in State) if (!otherNode.State.TryGetValue(kvp.Key, out var otherValue) || !StateValues.Match(kvp.Value, otherValue)) return false;
             return true;
         }
     }

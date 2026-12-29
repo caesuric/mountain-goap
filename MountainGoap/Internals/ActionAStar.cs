@@ -96,7 +96,7 @@ namespace MountainGoap {
                 normalGoal.DesiredState.Select(kvp => kvp.Key).ToList().ForEach(key => {
                     if (!actionNode.State.ContainsKey(key)) cost++;
                     else if (actionNode.State[key] == null && actionNode.State[key] != normalGoal.DesiredState[key]) cost++;
-                    else if (actionNode.State[key] is object obj && !obj.Equals(normalGoal.DesiredState[key])) cost++;
+                    else if (actionNode.State[key] is object obj && !StateValues.Match(obj, normalGoal.DesiredState[key])) cost++;
                 });
             }
             else if (goal is ExtremeGoal extremeGoal) {
