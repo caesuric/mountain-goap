@@ -66,6 +66,11 @@ namespace MountainGoap {
         /// </summary>
         internal int LimitedSteps { get; set; }
 
+        /// <summary>
+        /// Gets or sets the score of this node's state, for a <see cref="HighestScoreGoal"/>.
+        /// </summary>
+        internal float Score { get; set; }
+
 #pragma warning disable S3875 // "operator==" should not be overloaded on reference types
         /// <summary>
         /// Overrides the equality operator on ActionNodes. Nodes are equal when they represent the same situation, no matter what actions led to it.

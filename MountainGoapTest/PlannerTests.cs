@@ -25,6 +25,25 @@
         }
 
         [Fact]
+        public void ListsWithTheSameItemsAreTheSameSituation() {
+            var scored = 0;
+            var agent = CreateAgent(
+                new HighestScoreGoal(
+                    state => {
+                        scored++;
+                        return -((List<string>)state["hand"]!).Count;
+                    },
+                    System.TimeSpan.FromMinutes(1)),
+                new[] { "a", "b", "c", "d" }.Select(card => new Action(
+                    stateChecker: (action, state) => ((List<string>)state["hand"]!).Contains(card),
+                    stateMutator: (action, state) => state["hand"] = ((List<string>)state["hand"]!).Where(x => x != card).ToList())));
+            agent.State["hand"] = new List<string> { "a", "b", "c", "d" };
+            agent.Plan();
+            Assert.Equal(4, agent.CurrentActionSequences[0].Count);
+            Assert.Equal(16, scored);
+        }
+
+        [Fact]
         public void ACheaperButLongerPathDoesNotHideOneWithinTheStepLimit() {
             var agent = CreateAgent(
                 new Goal(desiredState: new() { { "place", "end" } }),

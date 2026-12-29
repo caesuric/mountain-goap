@@ -156,6 +156,20 @@ ComparativeGoal goal = new ComparativeGoal(
 );
 ```
 
+#### Highest Score Goals
+
+**Highest score goals** compare the states that plans end in, instead of accepting the first plan that meets the goal. You give them a callback that scores the state a plan ends in, and a time limit. The agent uses the plan with the highest score, or the cheapest of those if several score the same. If time runs out, it uses the best plan found so far. If no plan scores higher than the current state, no plan is made for this goal.
+
+Example that will try to end up with as much health and gold as possible, and values health more:
+
+```csharp
+HighestScoreGoal goal = new HighestScoreGoal(
+    scoreCallback: state => ((int)state["health"] * 2f) + (int)state["gold"],
+    timeLimit: TimeSpan.FromMilliseconds(500),
+    weight: 2f
+);
+```
+
 ### Actions
 
 **Actions** dictate arbitrary code the agent can execute to affect the world and achieve its goals. Each action, when it runs, will execute the code passed to it, which is called the action **executor**. Actions can also have **preconditions**, state values required before the agent is allowed to execute the action, and **postconditions**, which are values the state is expected to hold if the action is successful. Finally, each action has a **cost**, which is used in calculating the best plan for the agent.
@@ -423,6 +437,7 @@ _ = new MountainGoapLogger.DefaultLogger(
 | `/MountainGoap/CallbackDelegates/`                                | Function signatures for callbacks.                                                        |
 | `/MountainGoap/CallbackDelegates/ExecutorCallback.cs`             | Function signature for a callback that executes an action.                                |
 | `/MountainGoap/CallbackDelegates/PermutationSelectorCallbacks.cs` | Function signature for a callback that selects a list of options for an action parameter. |
+| `/MountainGoap/CallbackDelegates/ScoreCallback.cs`                | Function signature for a callback that scores the state a plan ends in.                   |
 | `/MountainGoap/CallbackDelegates/SensorRunCallback.cs`            | Function signature for a callback that runs a sensor.                                     |
 | `/MountainGoap/Internals/`                                        | Internal classes that external applications using the library will not need directly.     |
 | `/MountainGoap/Internals/ActionAStar.cs`                          | Class that calculates AStar for an action graph.                                          |
@@ -439,6 +454,7 @@ _ = new MountainGoapLogger.DefaultLogger(
 | `/MountainGoap/ExecutionStatus.cs`                                | An enum defining the execution status of an action.                                       |
 | `/MountainGoap/ExtremeGoal.cs`                                    | A goal that attempts to minimize or maximize a state value.                               |
 | `/MountainGoap/Goal.cs`                                           | A goal that agents can attempt to accomplish.                                             |
+| `/MountainGoap/HighestScoreGoal.cs`                               | A goal that picks the plan ending in the state with the highest score.                    |
 | `/MountainGoap/PermutationSelectorGenerators.cs`                  | Generators for lambda functions that return a list of options for an action parameter.    |
 | `/MountainGoap/Sensor.cs`                                         | A sensor that generates data for use by an agent.                                         |
 | `/MountainGoapLogging/DefaultLogger.cs`                           | Example logger implementation that can be used to inspect agent behavior.                 |

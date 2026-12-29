@@ -24,6 +24,8 @@
 
 [Goal](./mountaingoap.goal.md)
 
+[HighestScoreGoal](./mountaingoap.highestscoregoal.md)
+
 [PermutationSelectorGenerators](./mountaingoap.permutationselectorgenerators.md)
 
 [Sensor](./mountaingoap.sensor.md)
