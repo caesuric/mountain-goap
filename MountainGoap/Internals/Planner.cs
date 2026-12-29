@@ -3,6 +3,7 @@
 // </copyright>
 
 namespace MountainGoap {
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
 
     /// <summary>
@@ -13,9 +14,10 @@ namespace MountainGoap {
         /// Makes a plan to achieve the agent's goals.
         /// </summary>
         /// <param name="agent">Agent using the planner.</param>
+        /// <param name="state">Copy of the agent's state with which to plan.</param>
         /// <param name="costMaximum">Maximum allowable cost for a plan.</param>
         /// <param name="stepMaximum">Maximum allowable steps for a plan.</param>
-        internal static void Plan(Agent agent, float costMaximum, int stepMaximum) {
+        internal static void Plan(Agent agent, ConcurrentDictionary<string, object?> state, float costMaximum, int stepMaximum) {
             Agent.TriggerOnPlanningStarted(agent);
             float bestPlanUtility = 0;
             ActionAStar? astar;
@@ -24,8 +26,8 @@ namespace MountainGoap {
             BaseGoal? bestGoal = null;
             foreach (var goal in agent.Goals) {
                 Agent.TriggerOnPlanningStartedForSingleGoal(agent, goal);
-                ActionGraph graph = new(agent.Actions, agent.State);
-                ActionNode start = new(null, agent.State, new());
+                ActionGraph graph = new(agent.Actions, state);
+                ActionNode start = new(null, state.Copy(), new());
                 astar = new(graph, start, goal, costMaximum, stepMaximum);
                 cursor = astar.FinalPoint;
                 if (cursor is not null && astar.CostSoFar[cursor] == 0) Agent.TriggerOnPlanningFinishedForSingleGoal(agent, goal, 0);
@@ -37,7 +39,7 @@ namespace MountainGoap {
                 }
             }
             if (bestPlanUtility > 0 && bestAstar is not null && bestGoal is not null && bestAstar.FinalPoint is not null) {
-                UpdateAgentActionList(bestAstar.FinalPoint, bestAstar, agent);
+                UpdateAgentActionList(bestAstar.FinalPoint, agent);
                 agent.IsBusy = true;
                 Agent.TriggerOnPlanningFinished(agent, bestGoal, bestPlanUtility);
             }
@@ -49,14 +51,13 @@ namespace MountainGoap {
         /// Updates the agent action list with the new plan. Only supports executing one sequence of events at a time for now.
         /// </summary>
         /// <param name="start">Starting node.</param>
-        /// <param name="astar">AStar object used to calculate plan.</param>
         /// <param name="agent">Agent that will implement the plan.</param>
-        private static void UpdateAgentActionList(ActionNode start, ActionAStar astar, Agent agent) {
+        private static void UpdateAgentActionList(ActionNode start, Agent agent) {
             ActionNode? cursor = start;
             List<Action> actionList = new();
-            while (cursor != null && cursor.Action != null && astar.CameFrom.ContainsKey(cursor)) {
+            while (cursor != null && cursor.Action != null) {
                 actionList.Add(cursor.Action);
-                cursor = astar.CameFrom[cursor];
+                cursor = cursor.Previous;
             }
             actionList.Reverse();
             agent.CurrentActionSequences.Add(actionList);

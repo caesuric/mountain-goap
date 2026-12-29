@@ -8,7 +8,7 @@ GOAP agent.
 public class Agent
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Agent](./mountaingoap.agent.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [Agent](./mountaingoap.agent.md)
 
 ## Fields
 
@@ -32,31 +32,31 @@ public List<List<Action>> CurrentActionSequences { get; }
 
 #### Property Value
 
-[List&lt;List&lt;Action&gt;&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+[List&lt;List&lt;Action&gt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
 
 ### **State**
 
 Gets or sets the current world state from the agent perspective.
 
 ```csharp
-public ConcurrentDictionary<string, object> State { get; set; }
+public ConcurrentDictionary<string, object?> State { get; set; }
 ```
 
 #### Property Value
 
-ConcurrentDictionary&lt;String, Object&gt;<br>
+[ConcurrentDictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2)<br>
 
 ### **Memory**
 
 Gets or sets the memory storage object for the agent.
 
 ```csharp
-public Dictionary<string, object> Memory { get; set; }
+public Dictionary<string, object?> Memory { get; set; }
 ```
 
 #### Property Value
 
-[Dictionary&lt;String, Object&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
+[Dictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
 
 ### **Goals**
 
@@ -68,7 +68,7 @@ public List<BaseGoal> Goals { get; set; }
 
 #### Property Value
 
-[List&lt;BaseGoal&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+[List&lt;BaseGoal&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
 
 ### **Actions**
 
@@ -80,7 +80,7 @@ public List<Action> Actions { get; set; }
 
 #### Property Value
 
-[List&lt;Action&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+[List&lt;Action&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
 
 ### **Sensors**
 
@@ -92,7 +92,7 @@ public List<Sensor> Sensors { get; set; }
 
 #### Property Value
 
-[List&lt;Sensor&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+[List&lt;Sensor&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
 
 ### **CostMaximum**
 
@@ -104,7 +104,19 @@ public float CostMaximum { get; set; }
 
 #### Property Value
 
-[Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+[Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
+
+### **StepMaximum**
+
+Gets or sets the step maximum for the agent.
+
+```csharp
+public int StepMaximum { get; set; }
+```
+
+#### Property Value
+
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **IsBusy**
 
@@ -116,7 +128,7 @@ public bool IsBusy { get; set; }
 
 #### Property Value
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **IsPlanning**
 
@@ -128,40 +140,43 @@ public bool IsPlanning { get; set; }
 
 #### Property Value
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ## Constructors
 
-### **Agent(String, ConcurrentDictionary&lt;String, Object&gt;, Dictionary&lt;String, Object&gt;, List&lt;BaseGoal&gt;, List&lt;Action&gt;, List&lt;Sensor&gt;, Single)**
+### **Agent(String, ConcurrentDictionary&lt;String, Object&gt;, Dictionary&lt;String, Object&gt;, List&lt;BaseGoal&gt;, List&lt;Action&gt;, List&lt;Sensor&gt;, Single, Int32)**
 
 Initializes a new instance of the [Agent](./mountaingoap.agent.md) class.
 
 ```csharp
-public Agent(string name, ConcurrentDictionary<string, object> state, Dictionary<string, object> memory, List<BaseGoal> goals, List<Action> actions, List<Sensor> sensors, float costMaximum)
+public Agent(string? name = null, ConcurrentDictionary<string, object?>? state = null, Dictionary<string, object?>? memory = null, List<BaseGoal>? goals = null, List<Action>? actions = null, List<Sensor>? sensors = null, float costMaximum = 3.4028235E+38f, int stepMaximum = 2147483647)
 ```
 
 #### Parameters
 
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
+`name` [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)?<br>
 Name of the agent.
 
-`state` ConcurrentDictionary&lt;String, Object&gt;<br>
+`state` [ConcurrentDictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2)?<br>
 Initial agent state.
 
-`memory` [Dictionary&lt;String, Object&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
+`memory` [Dictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)?<br>
 Initial agent memory.
 
-`goals` [List&lt;BaseGoal&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+`goals` [List&lt;BaseGoal&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)?<br>
 Initial agent goals.
 
-`actions` [List&lt;Action&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+`actions` [List&lt;Action&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)?<br>
 Actions available to the agent.
 
-`sensors` [List&lt;Sensor&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
+`sensors` [List&lt;Sensor&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)?<br>
 Sensors available to the agent.
 
-`costMaximum` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+`costMaximum` [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 Maximum cost of an allowable plan.
+
+`stepMaximum` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
+Maximum steps in an allowable plan.
 
 ## Methods
 
@@ -170,7 +185,7 @@ Maximum cost of an allowable plan.
 You should call this every time your game state updates.
 
 ```csharp
-public void Step(StepMode mode)
+public void Step(StepMode mode = StepMode.Default)
 ```
 
 #### Parameters
@@ -209,105 +224,6 @@ Executes the current plan.
 ```csharp
 public void ExecutePlan()
 ```
-
-### **TriggerOnPlanningStarted(Agent)**
-
-Triggers OnPlanningStarted event.
-
-```csharp
-internal static void TriggerOnPlanningStarted(Agent agent)
-```
-
-#### Parameters
-
-`agent` [Agent](./mountaingoap.agent.md)<br>
-Agent that started planning.
-
-### **TriggerOnPlanningStartedForSingleGoal(Agent, BaseGoal)**
-
-Triggers OnPlanningStartedForSingleGoal event.
-
-```csharp
-internal static void TriggerOnPlanningStartedForSingleGoal(Agent agent, BaseGoal goal)
-```
-
-#### Parameters
-
-`agent` [Agent](./mountaingoap.agent.md)<br>
-Agent that started planning.
-
-`goal` [BaseGoal](./mountaingoap.basegoal.md)<br>
-Goal for which planning was started.
-
-### **TriggerOnPlanningFinishedForSingleGoal(Agent, BaseGoal, Single)**
-
-Triggers OnPlanningFinishedForSingleGoal event.
-
-```csharp
-internal static void TriggerOnPlanningFinishedForSingleGoal(Agent agent, BaseGoal goal, float utility)
-```
-
-#### Parameters
-
-`agent` [Agent](./mountaingoap.agent.md)<br>
-Agent that finished planning.
-
-`goal` [BaseGoal](./mountaingoap.basegoal.md)<br>
-Goal for which planning was completed.
-
-`utility` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
-Utility of the plan.
-
-### **TriggerOnPlanningFinished(Agent, BaseGoal, Single)**
-
-Triggers OnPlanningFinished event.
-
-```csharp
-internal static void TriggerOnPlanningFinished(Agent agent, BaseGoal goal, float utility)
-```
-
-#### Parameters
-
-`agent` [Agent](./mountaingoap.agent.md)<br>
-Agent that finished planning.
-
-`goal` [BaseGoal](./mountaingoap.basegoal.md)<br>
-Goal that was selected.
-
-`utility` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
-Utility of the plan.
-
-### **TriggerOnPlanUpdated(Agent, List&lt;Action&gt;)**
-
-Triggers OnPlanUpdated event.
-
-```csharp
-internal static void TriggerOnPlanUpdated(Agent agent, List<Action> actionList)
-```
-
-#### Parameters
-
-`agent` [Agent](./mountaingoap.agent.md)<br>
-Agent for which the plan was updated.
-
-`actionList` [List&lt;Action&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)<br>
-New action list for the agent.
-
-### **TriggerOnEvaluatedActionNode(ActionNode, Dictionary&lt;ActionNode, ActionNode&gt;)**
-
-Triggers OnEvaluatedActionNode event.
-
-```csharp
-internal static void TriggerOnEvaluatedActionNode(ActionNode node, Dictionary<ActionNode, ActionNode> nodes)
-```
-
-#### Parameters
-
-`node` [ActionNode](./mountaingoap.actionnode.md)<br>
-Action node being evaluated.
-
-`nodes` [Dictionary&lt;ActionNode, ActionNode&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
-List of nodes in the path that led to this point.
 
 ## Events
 

@@ -5,6 +5,7 @@
 namespace MountainGoap {
     using System;
     using System.Collections.Concurrent;
+    using System.Diagnostics;
     using Priority_Queue;
 
     /// <summary>
@@ -12,7 +13,7 @@ namespace MountainGoap {
     /// </summary>
     internal class ActionAStar {
         /// <summary>
-        /// Final point at which the calculation arrived.
+        /// Final point in the plan that was found. For a <see cref="HighestScoreGoal"/>, this is the best plan found.
         /// </summary>
         internal readonly ActionNode? FinalPoint = null;
 
@@ -46,25 +47,43 @@ namespace MountainGoap {
         /// <param name="stepMaximum">Maximum allowable steps for a plan.</param>
         internal ActionAStar(ActionGraph graph, ActionNode start, BaseGoal goal, float costMaximum, int stepMaximum) {
             this.goal = goal;
-            FastPriorityQueue<ActionNode> frontier = new(100000);
+            var scoreGoal = goal as HighestScoreGoal;
+            var clock = Stopwatch.StartNew();
+            if (scoreGoal is not null) start.Score = scoreGoal.GetScore(start.State);
+            FastPriorityQueue<ActionNode> frontier = new(128);
             frontier.Enqueue(start, 0);
             CameFrom[start] = start;
             CostSoFar[start] = 0;
             StepsSoFar[start] = 0;
             while (frontier.Count > 0) {
                 var current = frontier.Dequeue();
-                if (MeetsGoal(current, start)) {
+                if (IsCheaperPathKnown(current)) continue;
+                if (scoreGoal is null && MeetsGoal(current, start)) {
                     FinalPoint = current;
                     break;
                 }
+                if (StepsSoFar[current] >= stepMaximum) continue;
                 foreach (var next in graph.Neighbors(current)) {
-                    float newCost = CostSoFar[current] + next.Cost(current.State);
+                    if (scoreGoal is not null && clock.Elapsed > scoreGoal.TimeLimit) return;
+                    float actionCost = next.Cost(current.State);
+                    if (scoreGoal is not null && actionCost >= float.MaxValue) continue;
+                    float newCost = CostSoFar[current] + actionCost;
                     int newStepCount = StepsSoFar[current] + 1;
-                    if (newCost > costMaximum || newStepCount > stepMaximum) continue;
-                    if (!CostSoFar.ContainsKey(next) || newCost < CostSoFar[next]) {
+                    if (newCost > costMaximum) continue;
+                    if (stepMaximum != int.MaxValue) next.LimitedSteps = newStepCount;
+                    if (!CostSoFar.TryGetValue(next, out var knownCost) || newCost < knownCost) {
                         CostSoFar[next] = newCost;
                         StepsSoFar[next] = newStepCount;
-                        float priority = newCost + Heuristic(next, goal, current);
+                        next.CostFromStart = newCost;
+                        next.Previous = current;
+                        float priority;
+                        if (scoreGoal is not null) {
+                            next.Score = scoreGoal.GetScore(next.State);
+                            priority = -next.Score;
+                            if (IsBestSoFar(next, start)) FinalPoint = next;
+                        }
+                        else priority = newCost + Heuristic(next, goal, current);
+                        if (frontier.Count == frontier.MaxSize) frontier.Resize(frontier.MaxSize * 2);
                         frontier.Enqueue(next, priority);
                         CameFrom[next] = current;
                         Agent.TriggerOnEvaluatedActionNode(next, CameFrom);
@@ -79,7 +98,7 @@ namespace MountainGoap {
                 normalGoal.DesiredState.Select(kvp => kvp.Key).ToList().ForEach(key => {
                     if (!actionNode.State.ContainsKey(key)) cost++;
                     else if (actionNode.State[key] == null && actionNode.State[key] != normalGoal.DesiredState[key]) cost++;
-                    else if (actionNode.State[key] is object obj && !obj.Equals(normalGoal.DesiredState[key])) cost++;
+                    else if (actionNode.State[key] is object obj && !StateValues.Match(obj, normalGoal.DesiredState[key])) cost++;
                 });
             }
             else if (goal is ExtremeGoal extremeGoal) {
@@ -129,6 +148,15 @@ namespace MountainGoap {
 
         private static bool IsHigherThanOrEquals(object a, object b) {
             return Utils.IsHigherThanOrEquals(a, b);
+        }
+
+        private bool IsBestSoFar(ActionNode current, ActionNode start) {
+            if (FinalPoint is null) return current.Score > start.Score;
+            return current.Score > FinalPoint.Score || (current.Score == FinalPoint.Score && current.CostFromStart < FinalPoint.CostFromStart);
+        }
+
+        private bool IsCheaperPathKnown(ActionNode node) {
+            return node.CostFromStart > CostSoFar[node];
         }
 
         private bool MeetsGoal(ActionNode actionNode, ActionNode current) {

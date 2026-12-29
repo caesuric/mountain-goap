@@ -7,7 +7,7 @@ A simplified priority queue implementation. Is stable, auto-resizes, and thread-
  Methods tagged as O(1) or O(log n) are assuming there are no duplicates. Duplicates may increase the algorithmic complexity.
 
 ```csharp
-public class SimplePriorityQueue<TItem, TPriority> : IPriorityQueue`2, , System.Collections.IEnumerable
+public class SimplePriorityQueue<TItem, TPriority> : IPriorityQueue`2, IEnumerable`1, System.Collections.IEnumerable
 ```
 
 #### Type Parameters
@@ -16,10 +16,10 @@ public class SimplePriorityQueue<TItem, TPriority> : IPriorityQueue`2, , System.
 The type to enqueue
 
 `TPriority`<br>
-The priority-type to use for nodes.  Must extend IComparable<TPriority>
+The priority-type to use for nodes. Must extend IComparable&lt;TPriority&gt;
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [SimplePriorityQueue&lt;TItem, TPriority&gt;](./priority_queue.simplepriorityqueue-2.md)<br>
-Implements IPriorityQueue&lt;TItem, TPriority&gt;, IEnumerable&lt;TItem&gt;, [IEnumerable](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [SimplePriorityQueue&lt;TItem, TPriority&gt;](./priority_queue.simplepriorityqueue-2.md)<br>
+Implements IPriorityQueue&lt;TItem, TPriority&gt;, IEnumerable&lt;TItem&gt;, [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
 
 ## Properties
 
@@ -34,7 +34,7 @@ public int Count { get; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **First**
 
@@ -71,7 +71,7 @@ public SimplePriorityQueue(IComparer<TPriority> priorityComparer)
 #### Parameters
 
 `priorityComparer` IComparer&lt;TPriority&gt;<br>
-The comparer used to compare TPriority values.  Defaults to Comparer<TPriority>.default
+The comparer used to compare TPriority values. Defaults to Comparer&lt;TPriority&gt;.default
 
 ### **SimplePriorityQueue(Comparison&lt;TPriority&gt;)**
 
@@ -110,7 +110,7 @@ public SimplePriorityQueue(IComparer<TPriority> priorityComparer, IEqualityCompa
 #### Parameters
 
 `priorityComparer` IComparer&lt;TPriority&gt;<br>
-The comparer used to compare TPriority values.  Defaults to Comparer<TPriority>.default
+The comparer used to compare TPriority values. Defaults to Comparer&lt;TPriority&gt;.default
 
 `itemEquality` IEqualityComparer&lt;TItem&gt;<br>
 The equality comparison function to use to compare TItem values
@@ -157,7 +157,7 @@ public bool Contains(TItem item)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **Dequeue()**
 
@@ -209,7 +209,7 @@ public bool EnqueueWithoutDuplicates(TItem item, TPriority priority)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **Remove(TItem)**
 
@@ -266,21 +266,21 @@ public TPriority GetPriority(TItem item)
 
 TPriority<br>
 
-### **TryFirst(TItem&)**
+### **TryFirst(out TItem)**
 
 ```csharp
-public bool TryFirst(TItem& first)
+public bool TryFirst(out TItem first)
 ```
 
 #### Parameters
 
-`first` TItem&<br>
+`out` `first` TItem<br>
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
-### **TryDequeue(TItem&)**
+### **TryDequeue(out TItem)**
 
 Removes the head of the queue (node with minimum priority; ties are broken by order of insertion), and sets it to first.
  Useful for multi-threading, where the queue may become empty between calls to Contains() and Dequeue()
@@ -288,16 +288,16 @@ Removes the head of the queue (node with minimum priority; ties are broken by or
  O(log n)
 
 ```csharp
-public bool TryDequeue(TItem& first)
+public bool TryDequeue(out TItem first)
 ```
 
 #### Parameters
 
-`first` TItem&<br>
+`out` `first` TItem<br>
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **TryRemove(TItem)**
 
@@ -317,7 +317,7 @@ public bool TryRemove(TItem item)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **TryUpdatePriority(TItem, TPriority)**
 
@@ -341,9 +341,9 @@ public bool TryUpdatePriority(TItem item, TPriority priority)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
-### **TryGetPriority(TItem, TPriority&)**
+### **TryGetPriority(TItem, out TPriority)**
 
 Attempt to get the priority of the given item.
  Useful for multi-threading, where the queue may become empty between calls to Contains() and GetPriority()
@@ -354,18 +354,18 @@ Attempt to get the priority of the given item.
  O(1)
 
 ```csharp
-public bool TryGetPriority(TItem item, TPriority& priority)
+public bool TryGetPriority(TItem item, out TPriority priority)
 ```
 
 #### Parameters
 
 `item` TItem<br>
 
-`priority` TPriority&<br>
+`out` `priority` TPriority<br>
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **GetEnumerator()**
 
@@ -385,4 +385,4 @@ public bool IsValidQueue()
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>

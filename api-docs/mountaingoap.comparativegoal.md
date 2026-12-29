@@ -8,7 +8,7 @@ Represents a goal to be achieved for an agent.
 public class ComparativeGoal : BaseGoal
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [BaseGoal](./mountaingoap.basegoal.md) → [ComparativeGoal](./mountaingoap.comparativegoal.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [BaseGoal](./mountaingoap.basegoal.md) → [ComparativeGoal](./mountaingoap.comparativegoal.md)
 
 ## Fields
 
@@ -27,16 +27,16 @@ public string Name;
 Initializes a new instance of the [ComparativeGoal](./mountaingoap.comparativegoal.md) class.
 
 ```csharp
-public ComparativeGoal(string name, float weight, Dictionary<string, ComparisonValuePair> desiredState)
+public ComparativeGoal(string? name = null, float weight = 1f, Dictionary<string, ComparisonValuePair>? desiredState = null)
 ```
 
 #### Parameters
 
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
+`name` [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)?<br>
 Name of the goal.
 
-`weight` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+`weight` [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 Weight to give the goal.
 
-`desiredState` [Dictionary&lt;String, ComparisonValuePair&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
+`desiredState` [Dictionary&lt;String, ComparisonValuePair&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)?<br>
 Desired state for the comparative goal.

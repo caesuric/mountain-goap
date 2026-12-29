@@ -7,7 +7,7 @@ The IPriorityQueue interface. This is mainly here for purists, and in case I dec
  (theoretically?) optimize method calls from concrete-types slightly better.
 
 ```csharp
-public interface IPriorityQueue<TItem, TPriority> : , System.Collections.IEnumerable
+public interface IPriorityQueue<TItem, TPriority> : IEnumerable`1, System.Collections.IEnumerable
 ```
 
 #### Type Parameters
@@ -16,7 +16,7 @@ public interface IPriorityQueue<TItem, TPriority> : , System.Collections.IEnumer
 
 `TPriority`<br>
 
-Implements IEnumerable&lt;TItem&gt;, [IEnumerable](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
+Implements IEnumerable&lt;TItem&gt;, [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
 
 ## Properties
 
@@ -25,7 +25,7 @@ Implements IEnumerable&lt;TItem&gt;, [IEnumerable](https://docs.microsoft.com/en
 Returns the head of the queue, without removing it (use Dequeue() for that).
 
 ```csharp
-public abstract TItem First { get; }
+TItem First { get; }
 ```
 
 #### Property Value
@@ -37,12 +37,12 @@ TItem<br>
 Returns the number of nodes in the queue.
 
 ```csharp
-public abstract int Count { get; }
+int Count { get; }
 ```
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ## Methods
 
@@ -95,7 +95,7 @@ bool Contains(TItem node)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **Remove(TItem)**
 

@@ -36,7 +36,7 @@ namespace MountainGoap {
         /// <param name="dictionary">Dictionary to be copied.</param>
         /// <returns>A shallow copy of the dictionary.</returns>
         internal static ConcurrentDictionary<string, object?> Copy(this ConcurrentDictionary<string, object?> dictionary) {
-            return new ConcurrentDictionary<string, object?>(dictionary);
+            return new ConcurrentDictionary<string, object?>(1, dictionary, EqualityComparer<string>.Default);
         }
 
         /// <summary>

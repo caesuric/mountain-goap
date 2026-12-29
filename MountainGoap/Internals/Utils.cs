@@ -88,7 +88,7 @@ namespace MountainGoap {
                 foreach (var kvp in normalGoal.DesiredState) {
                     if (!actionNode.State.ContainsKey(kvp.Key)) return false;
                     else if (actionNode.State[kvp.Key] == null && actionNode.State[kvp.Key] != normalGoal.DesiredState[kvp.Key]) return false;
-                    else if (actionNode.State[kvp.Key] is object obj && obj != null && !obj.Equals(normalGoal.DesiredState[kvp.Key])) return false;
+                    else if (actionNode.State[kvp.Key] is object obj && obj != null && !StateValues.Match(obj, normalGoal.DesiredState[kvp.Key])) return false;
                 }
 #pragma warning restore S3267 // Loops should be simplified with "LINQ" expressions
             }

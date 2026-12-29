@@ -8,7 +8,7 @@ Sensor for getting information about world state.
 public class Sensor
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Sensor](./mountaingoap.sensor.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [Sensor](./mountaingoap.sensor.md)
 
 ## Fields
 
@@ -27,7 +27,7 @@ public string Name;
 Initializes a new instance of the [Sensor](./mountaingoap.sensor.md) class.
 
 ```csharp
-public Sensor(SensorRunCallback runCallback, string name)
+public Sensor(SensorRunCallback runCallback, string? name = null)
 ```
 
 #### Parameters
@@ -35,7 +35,7 @@ public Sensor(SensorRunCallback runCallback, string name)
 `runCallback` [SensorRunCallback](./mountaingoap.sensorruncallback.md)<br>
 Callback to be executed when the sensor runs.
 
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
+`name` [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)?<br>
 Name of the sensor.
 
 ## Methods
