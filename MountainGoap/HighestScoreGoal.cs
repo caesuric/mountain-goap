@@ -24,7 +24,8 @@ namespace MountainGoap {
         /// <summary>
         /// Initializes a new instance of the <see cref="HighestScoreGoal"/> class.
         /// </summary>
-        /// <param name="scoreCallback">Callback that scores the state a plan ends in. Higher is better.</param>
+        /// <param name="scoreCallback">Callback that scores the state a plan ends in. Higher is better.
+        /// If it throws an exception, the state gets the lowest possible score.</param>
         /// <param name="timeLimit">Longest time to spend looking for a better plan. When it runs out, the best plan found so far is used.</param>
         /// <param name="name">Name of the goal.</param>
         /// <param name="weight">Weight to give the goal.</param>
@@ -40,7 +41,12 @@ namespace MountainGoap {
         /// <param name="state">State to be scored.</param>
         /// <returns>The score of the state.</returns>
         internal float GetScore(ConcurrentDictionary<string, object?> state) {
-            return scoreCallback(state);
+            try {
+                return scoreCallback(state);
+            }
+            catch {
+                return float.NegativeInfinity;
+            }
         }
     }
 }

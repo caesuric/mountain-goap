@@ -33,7 +33,7 @@ public HighestScoreGoal(ScoreCallback scoreCallback, TimeSpan timeLimit, string 
 #### Parameters
 
 `scoreCallback` ScoreCallback<br>
-Callback that scores the state a plan ends in. Higher is better.
+Callback that scores the state a plan ends in. Higher is better. If it throws an exception, the state gets the lowest possible score.
 
 `timeLimit` [TimeSpan](https://docs.microsoft.com/en-us/dotnet/api/system.timespan)<br>
 Longest time to spend looking for a better plan. When it runs out, the best plan found so far is used.

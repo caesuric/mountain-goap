@@ -49,6 +49,31 @@
             Assert.Equal(new[] { "start to good" }, PlanOf(agent));
         }
 
+        /// <summary>
+        /// The score callback throws an exception for places that have no score.
+        /// </summary>
+        [Fact]
+        public void PlansDoNotEndInAStateWhoseScoreCallbackThrows() {
+            var agent = CreateAgent(Move("start", "unknown", 1f), Move("start", "poor", 1f));
+            agent.Plan();
+            Assert.Equal(new[] { "start to poor" }, PlanOf(agent));
+        }
+
+        [Fact]
+        public void PlansCanPassThroughAStateWhoseScoreCallbackThrows() {
+            var agent = CreateAgent(Move("start", "unknown", 1f), Move("unknown", "best", 1f));
+            agent.Plan();
+            Assert.Equal(new[] { "start to unknown", "unknown to best" }, PlanOf(agent));
+        }
+
+        [Fact]
+        public void PlansCanStartInAStateWhoseScoreCallbackThrows() {
+            var agent = CreateAgent(Move("unknown", "poor", 1f));
+            agent.State["place"] = "unknown";
+            agent.Plan();
+            Assert.Equal(new[] { "unknown to poor" }, PlanOf(agent));
+        }
+
         [Fact]
         public void ItUsesTheBestPlanSoFarWhenTimeRunsOut() {
             var agent = new Agent(
