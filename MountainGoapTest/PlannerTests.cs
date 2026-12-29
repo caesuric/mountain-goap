@@ -43,6 +43,18 @@
             Assert.Equal(16, scored);
         }
 
+        /// <summary>
+        /// Planning will not throw an exception when the state holds an array with more than one dimension.
+        /// </summary>
+        [Fact]
+        public void TheStateCanHoldAMultiDimensionalArray() {
+            var agent = CreateAgent(new Goal(desiredState: new() { { "place", "end" } }), new[] { Move("start", "end", 1f) });
+            agent.State["place"] = "start";
+            agent.State["grid"] = new int[3, 3];
+            agent.Plan();
+            Assert.Equal(new[] { "start to end" }, PlanOf(agent));
+        }
+
         [Fact]
         public void ACheaperButLongerPathDoesNotHideOneWithinTheStepLimit() {
             var agent = CreateAgent(

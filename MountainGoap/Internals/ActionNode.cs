@@ -120,16 +120,26 @@ namespace MountainGoap {
             return Action.GetCost(currentState);
         }
 
+        /// <summary>
+        /// Gets a value as a list if it should be compared by its items. Multi-dimensional arrays are not,
+        /// because their items cannot be read with a single index.
+        /// </summary>
+        /// <param name="value">Value to be compared.</param>
+        /// <returns>The value as a list, or null if it should be compared as a whole.</returns>
+        private static IList? GetComparableList(object? value) {
+            return value is Array { Rank: > 1 } ? null : value as IList;
+        }
+
         private static bool ValuesMatch(object? value1, object? value2) {
             if (Equals(value1, value2)) return true;
-            if (value1 is not IList list1 || value2 is not IList list2) return false;
+            if (GetComparableList(value1) is not IList list1 || GetComparableList(value2) is not IList list2) return false;
             if (list1.GetType() != list2.GetType() || list1.Count != list2.Count) return false;
             for (int i = 0; i < list1.Count; i++) if (!ValuesMatch(list1[i], list2[i])) return false;
             return true;
         }
 
         private static int GetValueHashCode(object? value) {
-            if (value is not IList list) return value?.GetHashCode() ?? 0;
+            if (GetComparableList(value) is not IList list) return value?.GetHashCode() ?? 0;
             var hash = list.Count;
             for (int i = 0; i < list.Count && i < MaximumHashedItems; i++) hash = HashCode.Combine(hash, GetValueHashCode(list[i]));
             return hash;
