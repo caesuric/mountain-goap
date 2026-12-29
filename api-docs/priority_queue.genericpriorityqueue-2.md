@@ -5,19 +5,19 @@ Namespace: Priority_Queue
 A copy of StablePriorityQueue which also has generic priority-type
 
 ```csharp
-public sealed class GenericPriorityQueue<TItem, TPriority> : IFixedSizePriorityQueue`2, IPriorityQueue`2, , System.Collections.IEnumerable
+public sealed class GenericPriorityQueue<TItem, TPriority> : IFixedSizePriorityQueue`2, IPriorityQueue`2, IEnumerable`1, System.Collections.IEnumerable where TItem : GenericPriorityQueueNode<TPriority>
 ```
 
 #### Type Parameters
 
 `TItem`<br>
-The values in the queue.  Must extend the GenericPriorityQueueNode class
+The values in the queue. Must extend the GenericPriorityQueueNode class
 
 `TPriority`<br>
-The priority-type.  Must extend IComparable<TPriority>
+The priority-type. Must extend IComparable&lt;TPriority&gt;
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [GenericPriorityQueue&lt;TItem, TPriority&gt;](./priority_queue.genericpriorityqueue-2.md)<br>
-Implements IFixedSizePriorityQueue&lt;TItem, TPriority&gt;, IPriorityQueue&lt;TItem, TPriority&gt;, IEnumerable&lt;TItem&gt;, [IEnumerable](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [GenericPriorityQueue&lt;TItem, TPriority&gt;](./priority_queue.genericpriorityqueue-2.md)<br>
+Implements IFixedSizePriorityQueue&lt;TItem, TPriority&gt;, IPriorityQueue&lt;TItem, TPriority&gt;, IEnumerable&lt;TItem&gt;, [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
 
 ## Properties
 
@@ -32,7 +32,7 @@ public int Count { get; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **MaxSize**
 
@@ -45,7 +45,7 @@ public int MaxSize { get; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **First**
 
@@ -73,7 +73,7 @@ public GenericPriorityQueue(int maxNodes)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 The max nodes ever allowed to be enqueued (going over this will cause undefined behavior)
 
 ### **GenericPriorityQueue(Int32, IComparer&lt;TPriority&gt;)**
@@ -86,7 +86,7 @@ public GenericPriorityQueue(int maxNodes, IComparer<TPriority> comparer)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 The max nodes ever allowed to be enqueued (going over this will cause undefined behavior)
 
 `comparer` IComparer&lt;TPriority&gt;<br>
@@ -102,7 +102,7 @@ public GenericPriorityQueue(int maxNodes, Comparison<TPriority> comparer)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 The max nodes ever allowed to be enqueued (going over this will cause undefined behavior)
 
 `comparer` Comparison&lt;TPriority&gt;<br>
@@ -135,7 +135,7 @@ public bool Contains(TItem node)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **Enqueue(TItem, TPriority)**
 
@@ -181,7 +181,7 @@ public void Resize(int maxNodes)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **UpdatePriority(TItem, TPriority)**
 
@@ -248,4 +248,4 @@ public bool IsValidQueue()
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>

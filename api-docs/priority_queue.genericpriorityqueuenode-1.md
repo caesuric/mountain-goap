@@ -10,7 +10,7 @@ public class GenericPriorityQueueNode<TPriority>
 
 `TPriority`<br>
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [GenericPriorityQueueNode&lt;TPriority&gt;](./priority_queue.genericpriorityqueuenode-1.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [GenericPriorityQueueNode&lt;TPriority&gt;](./priority_queue.genericpriorityqueuenode-1.md)
 
 ## Properties
 
@@ -37,7 +37,7 @@ public int QueueIndex { get; internal set; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **InsertionIndex**
 
@@ -49,7 +49,7 @@ public long InsertionIndex { get; internal set; }
 
 #### Property Value
 
-[Int64](https://docs.microsoft.com/en-us/dotnet/api/system.int64)<br>
+[Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64)<br>
 
 ## Constructors
 

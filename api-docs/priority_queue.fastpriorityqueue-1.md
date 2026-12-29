@@ -6,16 +6,16 @@ An implementation of a min-Priority Queue using a heap. Has O(1) .Contains()!
  See https://github.com/BlueRaja/High-Speed-Priority-Queue-for-C-Sharp/wiki/Getting-Started for more information
 
 ```csharp
-public sealed class FastPriorityQueue<T> : IFixedSizePriorityQueue`2, IPriorityQueue`2, , System.Collections.IEnumerable
+public sealed class FastPriorityQueue<T> : IFixedSizePriorityQueue`2, IPriorityQueue`2, IEnumerable`1, System.Collections.IEnumerable where T : FastPriorityQueueNode
 ```
 
 #### Type Parameters
 
 `T`<br>
-The values in the queue.  Must extend the FastPriorityQueueNode class
+The values in the queue. Must extend the FastPriorityQueueNode class
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueue&lt;T&gt;](./priority_queue.fastpriorityqueue-1.md)<br>
-Implements IFixedSizePriorityQueue&lt;T, Single&gt;, IPriorityQueue&lt;T, Single&gt;, IEnumerable&lt;T&gt;, [IEnumerable](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueue&lt;T&gt;](./priority_queue.fastpriorityqueue-1.md)<br>
+Implements IFixedSizePriorityQueue&lt;T, Single&gt;, IPriorityQueue&lt;T, Single&gt;, IEnumerable&lt;T&gt;, [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable)
 
 ## Properties
 
@@ -30,7 +30,7 @@ public int Count { get; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **MaxSize**
 
@@ -43,7 +43,7 @@ public int MaxSize { get; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **First**
 
@@ -71,7 +71,7 @@ public FastPriorityQueue(int maxNodes)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 The max nodes ever allowed to be enqueued (going over this will cause undefined behavior)
 
 ## Methods
@@ -101,7 +101,7 @@ public bool Contains(T node)
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **Enqueue(T, Single)**
 
@@ -119,7 +119,7 @@ public void Enqueue(T node, float priority)
 
 `node` T<br>
 
-`priority` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+`priority` [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 
 ### **Dequeue()**
 
@@ -147,7 +147,7 @@ public void Resize(int maxNodes)
 
 #### Parameters
 
-`maxNodes` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`maxNodes` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ### **UpdatePriority(T, Single)**
 
@@ -164,7 +164,7 @@ public void UpdatePriority(T node, float priority)
 
 `node` T<br>
 
-`priority` [Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+`priority` [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 
 ### **Remove(T)**
 
@@ -215,4 +215,4 @@ public bool IsValidQueue()
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>

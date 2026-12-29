@@ -8,7 +8,7 @@ List of operators that can be used for comparison.
 public class ComparisonValuePair
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ComparisonValuePair](./mountaingoap.comparisonvaluepair.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [ComparisonValuePair](./mountaingoap.comparisonvaluepair.md)
 
 ## Properties
 
@@ -17,12 +17,12 @@ Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 Gets or sets the value to be compared against.
 
 ```csharp
-public object Value { get; set; }
+public object? Value { get; set; }
 ```
 
 #### Property Value
 
-[Object](https://docs.microsoft.com/en-us/dotnet/api/system.object)<br>
+[Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
 ### **Operator**
 

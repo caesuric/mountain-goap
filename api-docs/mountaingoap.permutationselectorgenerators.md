@@ -8,7 +8,7 @@ Generators for default permutation selectors for convenience.
 public static class PermutationSelectorGenerators
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [PermutationSelectorGenerators](./mountaingoap.permutationselectorgenerators.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [PermutationSelectorGenerators](./mountaingoap.permutationselectorgenerators.md)
 
 ## Methods
 
@@ -23,7 +23,7 @@ public static PermutationSelectorCallback SelectFromCollection<T>(IEnumerable<T>
 #### Type Parameters
 
 `T`<br>
-Type of the .
+Type of the [IEnumerable&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1).
 
 #### Parameters
 
@@ -46,11 +46,11 @@ public static PermutationSelectorCallback SelectFromCollectionInState<T>(string 
 #### Type Parameters
 
 `T`<br>
-Type of the .
+Type of the [IEnumerable&lt;T&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1).
 
 #### Parameters
 
-`key` [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
+`key` [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 Key of the state to check for the collection.
 
 #### Returns
@@ -68,10 +68,10 @@ public static PermutationSelectorCallback SelectFromIntegerRange(int lowerBound,
 
 #### Parameters
 
-`lowerBound` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`lowerBound` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 Lower bound from which to start.
 
-`upperBound` [Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+`upperBound` [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 Upper bound, non-inclusive.
 
 #### Returns

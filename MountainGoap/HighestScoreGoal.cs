@@ -24,7 +24,7 @@ namespace MountainGoap {
         /// <summary>
         /// Initializes a new instance of the <see cref="HighestScoreGoal"/> class.
         /// </summary>
-        /// <param name="scoreCallback">Callback that scores the state a plan ends in. Higher is better.
+        /// <param name="scoreCallback">Callback that scores the final state of a plan. Higher is better.
         /// If it throws an exception, the state gets the lowest possible score.</param>
         /// <param name="timeLimit">Longest time to spend looking for a better plan. When it runs out, the best plan found so far is used.</param>
         /// <param name="name">Name of the goal.</param>

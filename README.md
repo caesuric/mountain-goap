@@ -103,6 +103,8 @@ Agent agent = new Agent(
 );
 ```
 
+Note that state is copied at the start of planning, so modifications to state **during** planning will have no effect on the current planning run, unless those changes are made via a state mutator within the planning process.
+
 ### Goals
 
 **Goals** dictate the state values that the agent is trying to achieve. Goals have relatively simple constructors, taking just a dictionary of keys and values the agent wants to see in its state and a weight that indicates how important the goal is. The higher the weight, the more important the goal.
@@ -158,9 +160,11 @@ ComparativeGoal goal = new ComparativeGoal(
 
 #### Highest Score Goals
 
-**Highest score goals** compare the states that plans end in, instead of accepting the first plan that meets the goal. You give them a callback that scores the state a plan ends in, and a time limit. The agent uses the plan with the highest score, or the cheapest of those if several score the same. If time runs out, it uses the best plan found so far. If no plan scores higher than the current state, no plan is made for this goal. Actions that cost `float.MaxValue`, or whose cost callback throws an exception, are never used. If the score callback throws an exception for a state, no plan will end in that state.
+**Highest score goals** compare the states that plans end in, instead of accepting the first plan that meets the goal. You give them a callback that scores the final state of a plan, as well as a time limit. The agent uses the plan with the highest score, or if there are multiple, the cheapest of those. If time runs out, it uses the best plan that it has found so far.
 
-Example that will try to end up with as much health and gold as possible, and values health more:
+If no plan scores higher than the current state before planning, then no plan is made for this goal. Also, actions that cost `float.MaxValue`, or whose cost callback throws an exception are never used. Finally, if the score callback throws an exception for a state, no plan will end in that state.
+
+Example that will try to get as much health and gold as possible, but prioritizes health:
 
 ```csharp
 HighestScoreGoal goal = new HighestScoreGoal(
@@ -169,6 +173,8 @@ HighestScoreGoal goal = new HighestScoreGoal(
     weight: 2f
 );
 ```
+
+Note that an identical situation can return different plans each time due to the time limit, depending on exact timing and what the agent figures out at the time that the time runs out.
 
 ### Actions
 
@@ -338,6 +344,8 @@ Action moveToTarget = newAction(
 )
 ```
 
+**Be aware that lists and other collections in state must be modified by replacing the reference** or they will not update properly for future actions.
+
 ### State Checkers
 
 **State checkers** allow you to check agent state programmatically during execution or evaluation of an action. This is useful for actions that have more complex preconditions than simple equality checks or arithmetic comparisons. For instance, if you have an action that moves the agent to a target, you might want to check that the target is in range. You can do this by passing a state checker to the action constructor:
@@ -429,21 +437,21 @@ _ = new MountainGoapLogger.DefaultLogger(
 | `/Examples/RpgExample/RpgCharacterFactory.cs`                     | Static methods for creating character agents.                                             |
 | `/Examples/RpgExample/RpgExample.cs`                              | Main RPG example entrypoint.                                                              |
 | `/Examples/RpgExample/RpgMonsterFactory.cs`                       | Static methods for creating enemy agents derived from the base character agent.           |
-| `/Examples/RpgExample/Utils.cs`                                   | RPG example utility functions.                                                            |
+| `/Examples/RpgExample/RpgUtils.cs`                                | RPG example utility functions.                                                            |
 | `/Examples/examples.md`                                           | Examples documentation.                                                                   |
 | `/Examples/HappinessIncrementer.cs`                               | Happiness incrementer example.                                                            |
 | `/Examples/Program.cs`                                            | Examples entrypoint.                                                                      |
 | `/MountainGoap/`                                                  | The main library folder                                                                   |
 | `/MountainGoap/CallbackDelegates/`                                | Function signatures for callbacks.                                                        |
 | `/MountainGoap/CallbackDelegates/ExecutorCallback.cs`             | Function signature for a callback that executes an action.                                |
-| `/MountainGoap/CallbackDelegates/PermutationSelectorCallbacks.cs` | Function signature for a callback that selects a list of options for an action parameter. |
-| `/MountainGoap/CallbackDelegates/ScoreCallback.cs`                | Function signature for a callback that scores the state a plan ends in.                   |
+| `/MountainGoap/CallbackDelegates/PermutationSelectorCallback.cs`  | Function signature for a callback that selects a list of options for an action parameter. |
+| `/MountainGoap/CallbackDelegates/ScoreCallback.cs`                | Function signature for a callback that scores the final state after executing a plan.     |
 | `/MountainGoap/CallbackDelegates/SensorRunCallback.cs`            | Function signature for a callback that runs a sensor.                                     |
 | `/MountainGoap/Internals/`                                        | Internal classes that external applications using the library will not need directly.     |
 | `/MountainGoap/Internals/ActionAStar.cs`                          | Class that calculates AStar for an action graph.                                          |
 | `/MountainGoap/Internals/ActionGraph.cs`                          | Class that represents an action graph.                                                    |
 | `/MountainGoap/Internals/ActionNode.cs`                           | Class that represents a node in an action graph.                                          |
-| `/MountainGoap/Internals/CopyDictionaryExtensionMethod.cs`        | Convenience extension method for copying a dictionary.                                    |
+| `/MountainGoap/Internals/DictionaryExtensionMethods.cs`           | Convenience extension method for copying a dictionary.                                    |
 | `/MountainGoap/Internals/Planner.cs`                              | Planning class used by agents.                                                            |
 | `/MountainGoap/Internals/StateValues.cs`                          | Compares and copies the values in a state.                                                |
 | `/MountainGoap/Action.cs`                                         | An action that can be made available to agents.                                           |

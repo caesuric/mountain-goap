@@ -6,4 +6,4 @@
 
 ## Generate
 
-`xmldoc2md MountainGoap\bin\Release\netstandard2.1\MountainGoap.dll api-docs`
+`xmldoc2md MountainGoap\bin\Release\netstandard2.1\MountainGoap.dll -o api-docs`

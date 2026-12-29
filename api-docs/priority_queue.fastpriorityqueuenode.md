@@ -6,7 +6,7 @@ Namespace: Priority_Queue
 public class FastPriorityQueueNode
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueueNode](./priority_queue.fastpriorityqueuenode.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueueNode](./priority_queue.fastpriorityqueuenode.md)
 
 ## Properties
 
@@ -21,7 +21,7 @@ public float Priority { get; protected internal set; }
 
 #### Property Value
 
-[Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+[Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 
 ### **QueueIndex**
 
@@ -33,7 +33,7 @@ public int QueueIndex { get; internal set; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ## Constructors
 

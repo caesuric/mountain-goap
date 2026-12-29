@@ -8,7 +8,7 @@ Represents an action node in an action graph.
 public class ActionNode : Priority_Queue.FastPriorityQueueNode
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueueNode](./priority_queue.fastpriorityqueuenode.md) → [ActionNode](./mountaingoap.actionnode.md)
+Inheritance [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object) → [FastPriorityQueueNode](./priority_queue.fastpriorityqueuenode.md) → [ActionNode](./mountaingoap.actionnode.md)
 
 ## Properties
 
@@ -17,31 +17,31 @@ Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 Gets or sets the state of the world for this action node.
 
 ```csharp
-public ConcurrentDictionary<string, object> State { get; set; }
+public ConcurrentDictionary<string, object?> State { get; set; }
 ```
 
 #### Property Value
 
-ConcurrentDictionary&lt;String, Object&gt;<br>
+[ConcurrentDictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2)<br>
 
 ### **Parameters**
 
 Gets or sets parameters to be passed to the action.
 
 ```csharp
-public Dictionary<string, object> Parameters { get; set; }
+public Dictionary<string, object?> Parameters { get; set; }
 ```
 
 #### Property Value
 
-[Dictionary&lt;String, Object&gt;](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
+[Dictionary&lt;String, Object&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)<br>
 
 ### **Action**
 
 Gets or sets the action to be executed when the world is in the defined [ActionNode.State](./mountaingoap.actionnode.md#state).
 
 ```csharp
-public Action Action { get; set; }
+public Action? Action { get; set; }
 ```
 
 #### Property Value
@@ -59,7 +59,7 @@ public float Priority { get; protected internal set; }
 
 #### Property Value
 
-[Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
+[Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 
 ### **QueueIndex**
 
@@ -71,48 +71,74 @@ public int QueueIndex { get; internal set; }
 
 #### Property Value
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 ## Methods
 
 ### **Equals(Object)**
 
 ```csharp
-public bool Equals(object obj)
+public override bool Equals(object? obj)
 ```
 
 #### Parameters
 
-`obj` [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object)<br>
+`obj` [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)?<br>
 
 #### Returns
 
-[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 ### **GetHashCode()**
 
 ```csharp
-public int GetHashCode()
+public override int GetHashCode()
 ```
 
 #### Returns
 
-[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32)<br>
+[Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
-### **Cost(ConcurrentDictionary&lt;String, Object&gt;)**
+## Operators
 
-Cost to traverse this node.
+### **operator ==(ActionNode, ActionNode)**
+
+Overrides the equality operator on ActionNodes. Nodes are equal when they represent the same situation, no matter what actions led to it.
 
 ```csharp
-internal float Cost(ConcurrentDictionary<string, object> currentState)
+public static bool operator ==(ActionNode? node1, ActionNode? node2)
 ```
 
 #### Parameters
 
-`currentState` ConcurrentDictionary&lt;String, Object&gt;<br>
-Current state after previous node is executed.
+`node1` [ActionNode](./mountaingoap.actionnode.md)?<br>
+First node to be compared.
+
+`node2` [ActionNode](./mountaingoap.actionnode.md)?<br>
+Second node to be compared.
 
 #### Returns
 
-[Single](https://docs.microsoft.com/en-us/dotnet/api/system.single)<br>
-The cost of the action to be executed.
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+True if equal, otherwise false.
+
+### **operator !=(ActionNode, ActionNode)**
+
+Overrides the inequality operator on ActionNodes.
+
+```csharp
+public static bool operator !=(ActionNode? node1, ActionNode? node2)
+```
+
+#### Parameters
+
+`node1` [ActionNode](./mountaingoap.actionnode.md)?<br>
+First node to be compared.
+
+`node2` [ActionNode](./mountaingoap.actionnode.md)?<br>
+Second node to be compared.
+
+#### Returns
+
+[Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+True if unequal, otherwise false.
