@@ -45,6 +45,27 @@
         }
 
         /// <summary>
+        /// Lists have different hash codes even if only their last items differ, so the planner rarely has to compare
+        /// different lists item by item. Those comparisons would make planning very slow.
+        /// </summary>
+        [Fact]
+        public void LongListsAreNotComparedWhenOnlyTheirLastItemsDiffer() {
+            var off = new CountingItem();
+            var on = new CountingItem();
+            var agent = CreateAgent(
+                new Goal(desiredState: new() { { "switchedOn", 6 } }),
+                Enumerable.Range(94, 6).Select(i => new Action(
+                    stateChecker: (action, state) => ReferenceEquals(((List<CountingItem>)state["switches"]!)[i], off),
+                    arithmeticPostconditions: new() { { "switchedOn", 1 } },
+                    stateMutator: (action, state) => state["switches"] = ((List<CountingItem>)state["switches"]!).Select((item, j) => i == j ? on : item).ToList())));
+            agent.State["switchedOn"] = 0;
+            agent.State["switches"] = Enumerable.Repeat(off, 100).ToList();
+            agent.Plan();
+            Assert.Equal(6, agent.CurrentActionSequences[0].Count);
+            Assert.Equal(0, off.Comparisons + on.Comparisons);
+        }
+
+        /// <summary>
         /// Planning will not throw an exception when the state holds an array with more than one dimension.
         /// </summary>
         [Fact]
@@ -175,6 +196,22 @@
 
         private static IEnumerable<string> PlanOf(Agent agent) {
             return agent.CurrentActionSequences.SelectMany(sequence => sequence).Select(action => action.Name);
+        }
+
+        /// <summary>
+        /// List item that counts how often it is compared with a different item.
+        /// </summary>
+        private class CountingItem {
+            public int Comparisons { get; private set; }
+
+            public override bool Equals(object? obj) {
+                Comparisons++;
+                return ReferenceEquals(this, obj);
+            }
+
+            public override int GetHashCode() {
+                return base.GetHashCode();
+            }
         }
     }
 }

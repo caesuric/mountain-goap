@@ -14,11 +14,6 @@ namespace MountainGoap {
     /// </summary>
     internal static class StateValues {
         /// <summary>
-        /// Highest number of  list items to include in a hash code, to keep long lists cheap to hash.
-        /// </summary>
-        private const int MaximumHashedItems = 16;
-
-        /// <summary>
         /// Copies a state and the lists in it, so that planning is not affected by later changes to the state.
         /// </summary>
         /// <param name="state">State to be copied.</param>
@@ -51,7 +46,7 @@ namespace MountainGoap {
         internal static int GetHashCode(object? value) {
             if (GetComparableList(value) is not IList list) return value?.GetHashCode() ?? 0;
             var hash = list.Count;
-            for (int i = 0; i < list.Count && i < MaximumHashedItems; i++) hash = HashCode.Combine(hash, list[i]);
+            foreach (var item in list) hash = HashCode.Combine(hash, item);
             return hash;
         }
 
