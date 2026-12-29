@@ -50,7 +50,7 @@ namespace MountainGoap {
             var scoreGoal = goal as HighestScoreGoal;
             var clock = Stopwatch.StartNew();
             if (scoreGoal is not null) start.Score = scoreGoal.GetScore(start.State);
-            FastPriorityQueue<ActionNode> frontier = new(100000);
+            FastPriorityQueue<ActionNode> frontier = new(128);
             frontier.Enqueue(start, 0);
             CameFrom[start] = start;
             CostSoFar[start] = 0;
