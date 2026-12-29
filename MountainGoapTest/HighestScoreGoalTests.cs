@@ -33,6 +33,23 @@
         }
 
         [Fact]
+        public void ItSkipsActionsThatCostTheMaximum() {
+            var agent = CreateAgent(Move("start", "good", 1f), Move("start", "best", float.MaxValue));
+            agent.Plan();
+            Assert.Equal(new[] { "start to good" }, PlanOf(agent));
+        }
+
+        [Fact]
+        public void ItSkipsActionsWhoseCostCallbackThrows() {
+            var broken = new Action(
+                costCallback: (action, state) => throw new System.InvalidOperationException(),
+                postconditions: new() { { "place", "best" } });
+            var agent = CreateAgent(Move("start", "good", 1f), broken);
+            agent.Plan();
+            Assert.Equal(new[] { "start to good" }, PlanOf(agent));
+        }
+
+        [Fact]
         public void ItUsesTheBestPlanSoFarWhenTimeRunsOut() {
             var agent = new Agent(
                 state: new() { { "number", 0 } },

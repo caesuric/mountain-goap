@@ -158,7 +158,7 @@ ComparativeGoal goal = new ComparativeGoal(
 
 #### Highest Score Goals
 
-**Highest score goals** compare the states that plans end in, instead of accepting the first plan that meets the goal. You give them a callback that scores the state a plan ends in, and a time limit. The agent uses the plan with the highest score, or the cheapest of those if several score the same. If time runs out, it uses the best plan found so far. If no plan scores higher than the current state, no plan is made for this goal.
+**Highest score goals** compare the states that plans end in, instead of accepting the first plan that meets the goal. You give them a callback that scores the state a plan ends in, and a time limit. The agent uses the plan with the highest score, or the cheapest of those if several score the same. If time runs out, it uses the best plan found so far. If no plan scores higher than the current state, no plan is made for this goal. Actions that cost `float.MaxValue`, or whose cost callback throws an exception, are never used.
 
 Example that will try to end up with as much health and gold as possible, and values health more:
 

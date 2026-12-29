@@ -2,7 +2,7 @@
 
 Namespace: MountainGoap
 
-Represents a goal to end up in the state with the highest score. Other goals accept the first plan found that meets them. This goal compares all plans it finds within a time limit and uses the best.
+Represents a goal to end up in the state with the highest score. Other goals accept the first plan found that meets them. This goal compares all plans it finds within a time limit and uses the best. It never uses actions that cost float.MaxValue, or whose cost callback throws an exception.
 
 ```csharp
 public class HighestScoreGoal : BaseGoal

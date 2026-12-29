@@ -8,6 +8,7 @@ namespace MountainGoap {
 
     /// <summary>
     /// Represents a goal to end up in the state with the highest score. Other goals accept the first plan found that meets them. This goal compares all plans it finds within a time limit and uses the best.
+    /// It never uses actions that cost <see cref="float.MaxValue"/>, or whose cost callback throws an exception.
     /// </summary>
     public class HighestScoreGoal : BaseGoal {
         /// <summary>

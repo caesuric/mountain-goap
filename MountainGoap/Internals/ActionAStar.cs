@@ -65,7 +65,9 @@ namespace MountainGoap {
                 if (StepsSoFar[current] >= stepMaximum) continue;
                 foreach (var next in graph.Neighbors(current)) {
                     if (scoreGoal is not null && clock.Elapsed > scoreGoal.TimeLimit) return;
-                    float newCost = CostSoFar[current] + next.Cost(current.State);
+                    float actionCost = next.Cost(current.State);
+                    if (scoreGoal is not null && actionCost >= float.MaxValue) continue;
+                    float newCost = CostSoFar[current] + actionCost;
                     int newStepCount = StepsSoFar[current] + 1;
                     if (newCost > costMaximum) continue;
                     if (stepMaximum != int.MaxValue) next.LimitedSteps = newStepCount;
