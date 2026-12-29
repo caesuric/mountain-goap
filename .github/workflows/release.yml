@@ -14,6 +14,8 @@ jobs:
     environment: "Actions Environment"
 
     steps:
+      - permissions:
+        id-token: write
       - uses: actions/checkout@v3
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
@@ -35,5 +37,10 @@ jobs:
             mountain-goap-${{ github.ref_name }}.zip
       - name: Package for NuGet
         run: dotnet pack -c Release -o . MountainGoap/MountainGoap.csproj
-      - name: Publish to NuGet
-        run: dotnet nuget push *.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: NuGet push
+        run: dotnet nuget push *.nupkg -k ${{ steps.login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
